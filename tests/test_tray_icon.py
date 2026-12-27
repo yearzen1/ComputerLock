@@ -42,6 +42,12 @@ def test_computerlock_source_uses_tray_instead_of_iconify():
     assert "WM_DELETE_WINDOW" in src
 
 
+def test_close_button_hides_to_tray_instead_of_quitting():
+    src = (SRC_DIR / "ComputerLock.py").read_text(encoding="utf-8")
+    assert 'root.protocol("WM_DELETE_WINDOW", hide_to_tray)' in src
+    assert 'root.protocol("WM_DELETE_WINDOW", quit_app)' not in src
+
+
 def test_lock_screen_restores_from_withdrawn():
     src = inspect.getsource(lock_screen.lock_computer)
     assert "'withdrawn'" in src
