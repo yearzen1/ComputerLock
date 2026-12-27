@@ -243,7 +243,7 @@ load_shared_settings()
 root = tk.Tk()
 root.title("电脑锁定设置")
 root.minsize(460, 380)
-root.protocol("WM_DELETE_WINDOW", quit_app)
+root.protocol("WM_DELETE_WINDOW", hide_to_tray)
 root.bind("<Unmap>", on_root_unmap)
 set_window_icons()
 
